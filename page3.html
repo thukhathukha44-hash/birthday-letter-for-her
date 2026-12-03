@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Celebration</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f2e8, #eee1cc);
+    font-family: Georgia, serif;
+    color: #735e48;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 35px 15px;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: #a38a6a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.cake-area {
+    margin: 85px auto 30px;
+    position: relative;
+    width: 280px;
+    height: 230px;
+}
+
+.cake {
+    position: absolute;
+    bottom: 20px;
+    left: 35px;
+    width: 210px;
+    height: 100px;
+    background: #fffaf0;
+    border-radius: 12px 12px 22px 22px;
+    box-shadow: 0 10px 20px #987e5830;
+}
+
+.cake::before {
+    content: "";
+    position: absolute;
+    top: -17px;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background: #f1dfc6;
+    border-radius: 50%;
+}
+
+.cake::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    width: 100%;
+    height: 10px;
+    background: #d6b98d;
+    border-radius: 50%;
+}
+
+.plate {
+    position: absolute;
+    bottom: 5px;
+    left: 15px;
+    width: 250px;
+    height: 18px;
+    border-radius: 50%;
+    background: #cbb28d;
+}
+
+.candle {
+    position: absolute;
+    width: 9px;
+    height: 55px;
+    background: repeating-linear-gradient(
+        45deg,
+        #b8996e,
+        #b8996e 4px,
+        #fffaf0 4px,
+        #fffaf0 8px
+    );
+    bottom: 117px;
+    left: 135px;
+    z-index: 3;
+    border-radius: 3px;
+}
+
+.flame {
+    position: absolute;
+    width: 13px;
+    height: 20px;
+    background: #eeb64e;
+    border-radius: 50% 50% 40% 40%;
+    top: -20px;
+    left: -2px;
+    box-shadow: 0 0 20px #f6c66b;
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1) rotate(-5deg); }
+    to { transform: scale(1.12) rotate(5deg); }
+}
+
+.candle.out .flame {
+    display: none;
+}
+
+button {
+    background: #a58a65;
+    color: white;
+    border: none;
+    padding: 15px 28px;
+    margin: 12px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+#wish {
+    margin: 25px auto;
+    max-width: 350px;
+    line-height: 2;
+    color: #a4865d;
+    display: none;
+    font-size: 18px;
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    font-size: 25px;
+    line-height: 1.8;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 13px;
+    animation: fall 3s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<p class="subtitle">A LITTLE CELEBRATION FOR YOU</p>
+
+<h1>Make a Wish, My Love</h1>
+
+<p class="subtitle">
+Close your eyes, make a wish,<br>
+and let your birthday magic begin.
+</p>
+
+<div class="cake-area">
+
+    <div class="plate"></div>
+    <div class="cake"></div>
+
+    <div class="candle" id="candle">
+        <div class="flame"></div>
+    </div>
+
+</div>
+
+<button onclick="blowCandles()">
+BLOW OUT THE CANDLE
+</button>
+
+<div id="wish">
+Your wish deserves to come true.<br>
+May every beautiful dream find its way to you.
+</div>
+
+<div id="surprise">
+Happy Birthday, My Dearest!<br>
+<span style="color:#a4865d">I Love You ♥</span>
+</div>
+
+<script>
+function blowCandles() {
+    const candle = document.getElementById("candle");
+    const wish = document.getElementById("wish");
+    const surprise = document.getElementById("surprise");
+
+    if (candle.classList.contains("out")) return;
+
+    candle.classList.add("out");
+    wish.style.display = "block";
+
+    setTimeout(() => {
+        surprise.style.display = "block";
+        confetti();
+    }, 1500);
+}
+
+function confetti() {
+    const symbols = ["♥", "✦", "✧", "●"];
+
+    for (let i = 0; i < 65; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.color =
+            ["#b99b70", "#e4c9a3", "#fff", "#a4865d"]
+            [Math.floor(Math.random() * 4)];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
