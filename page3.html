@@ -149,6 +149,17 @@ button {
     line-height: 1.8;
 }
 
+.final-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 25px;
+    background: #a58a65;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
 .confetti {
     position: fixed;
     top: -20px;
@@ -201,6 +212,12 @@ May every beautiful dream find its way to you.
 <div id="surprise">
 Happy Birthday, My Dearest!<br>
 <span style="color:#a4865d">I Love You ♥</span>
+
+<br>
+
+<a href="page4.html" class="final-button">
+OPEN YOUR FINAL SURPRISE
+</a>
 </div>
 
 <script>
@@ -230,6 +247,7 @@ function confetti() {
             symbols[Math.floor(Math.random() * symbols.length)];
 
         piece.style.left = Math.random() * 100 + "vw";
+
         piece.style.color =
             ["#b99b70", "#e4c9a3", "#fff", "#a4865d"]
             [Math.floor(Math.random() * 4)];
